@@ -3,7 +3,7 @@ on:
     types: [published, edited, deleted]
 jobs:
   benchmarks:
-    runs-on: docker
+    runs-on: ubuntu-latest
     steps:
     - name: Checkout repo
       uses: actions/checkout@v4
