@@ -63,7 +63,7 @@ pub fn part2() -> String {
         }
 
         if let Some(sp) = dijkstra(&(0, 0), |(y, x)| successors(&grid, *y, *x), |c| *c == END)
-            .map(|(s, _)| BTreeSet::from_iter(s.into_iter()))
+            .map(|(s, _)| BTreeSet::from_iter(s))
         {
             path = sp;
         } else {

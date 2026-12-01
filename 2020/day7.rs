@@ -25,6 +25,7 @@ impl Deref for Wrapper {
     }
 }
 
+#[allow(clippy::new_instead_of_clear)]
 fn parser(input: &str) -> Wrapper {
     let mut res = Map::new();
 

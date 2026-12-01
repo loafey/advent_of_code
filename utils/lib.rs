@@ -1,4 +1,3 @@
-#![allow(unused)]
 use std::{
     collections::{BTreeMap, BTreeSet, HashMap},
     fmt::Debug,
@@ -6,7 +5,6 @@ use std::{
     num::Wrapping,
     ops::Deref,
     path::Path,
-    process::Output,
     rc::Rc,
     str::FromStr,
     sync::Arc,
@@ -65,8 +63,6 @@ impl BooleanToCoolean for bool {
 }
 
 use arrayvec::ArrayVec;
-use chrono::format::Item;
-use rayon::iter::IterBridge;
 
 #[derive(Clone, PartialEq, Eq)]
 pub struct Memoize<T>(pub Rc<T>);
@@ -84,7 +80,7 @@ impl<T> Deref for Memoize<T> {
 }
 
 #[derive(Clone, PartialEq, Eq)]
-struct AtomicMemoize<T>(Arc<T>);
+pub struct AtomicMemoize<T>(Arc<T>);
 impl<T> std::hash::Hash for AtomicMemoize<T> {
     fn hash<H: std::hash::Hasher>(&self, state: &mut H) {
         0.hash(state);
@@ -634,7 +630,7 @@ macro_rules! gen_num_exts {
                 (self / div, self % div)
             }
 
-            fn len(mut self) -> u32 {
+            fn len(self) -> u32 {
                 (self as f64).log(10.0).floor() as u32 + 1
             }
         })+

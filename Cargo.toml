@@ -31,11 +31,11 @@ gen_days = { path = "gen_days" }
 matrixy = { path = "matrixy" }
 utils = { path = "utils" }
 aoc_table = { git = "https://github.com/loafey/aoc_table" }
-rayon = "1.10.0"
-chrono = "0.4.38"
-memoize = "0.4.2"
+rayon = "1.12"
+jiff = "1.0"
+memoize = "0.6"
 zipperoni = { git = "https://github.com/loafey/zipperoni" }
-pathfinding = "4.11.0"
-euclid = "0.22.11"
-arrayvec = "0.7.6"
-good_lp = { version = "1.14.2", features = ["scip_bundled"] }
+pathfinding = "4.17"
+euclid = "0.22"
+arrayvec = "0.7"
+good_lp = { version = "1.15", features = ["scip_bundled"] }

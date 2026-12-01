@@ -39,7 +39,7 @@ pub fn part1() -> String {
 
         if let Some(di) = done_instruction {
             dependencies.remove(&di);
-            for (_, deps) in dependencies.iter_mut() {
+            for deps in dependencies.values_mut() {
                 deps.remove(&di);
             }
         }
@@ -83,7 +83,7 @@ pub fn part2() -> usize {
                 if let Some(di) = w.task {
                     execution.push(di);
                     dependencies.remove(&di);
-                    for (_, deps) in dependencies.iter_mut() {
+                    for deps in dependencies.values_mut() {
                         deps.remove(&di);
                     }
                 }

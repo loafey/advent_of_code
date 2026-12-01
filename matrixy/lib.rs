@@ -1,4 +1,3 @@
-#![feature(proc_macro_span)]
 extern crate proc_macro;
 use std::path::PathBuf;
 
@@ -24,7 +23,7 @@ pub fn matrixy(item: TokenStream) -> TokenStream {
 
     format!(
         "
-type Map = &'static [[u8; {end} + 1]; {lines}]; 
+type Map = &'static [[u8; {end} + 1]; {lines}];
 static MAP: Map = unsafe {{ std::mem::transmute::<&'static str, (Map, usize)>({s:?}).0 }};
 "
     )

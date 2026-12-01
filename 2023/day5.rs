@@ -62,7 +62,9 @@ pub fn part2() -> usize {
 
     // Cred to Sebastian Selander for this idea, https://github.com/sebastianselander
     let seeds = seeds
-        .chunks_exact(2)
+        .as_chunks::<2>()
+        .0
+        .iter()
         .map(|r| r[0]..r[0] + r[1])
         .collect::<Vec<_>>();
     let start = seeds.iter().map(|v| v.start).min().unwrap_or_default();

@@ -1,4 +1,3 @@
-use std::hint::unreachable_unchecked;
 use utils::load_string;
 
 pub fn part1() -> i32 {
@@ -24,11 +23,11 @@ pub fn part2() -> i32 {
     load_string("inputs/2022/day3.input")
         .lines()
         .collect::<Vec<_>>()
-        .chunks_exact(3)
+        .as_chunks::<3>()
+        .0
+        .iter()
         .map(|s| {
-            let [s1, s2, s3] = s else {
-                unsafe { unreachable_unchecked() }
-            };
+            let [s1, s2, s3] = s;
             let b2 = s2.chars().collect::<Vec<_>>();
             let b3 = s3.chars().collect::<Vec<_>>();
             s1.chars()

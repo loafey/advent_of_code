@@ -21,6 +21,7 @@ impl From<&str> for Map {
 }
 use Map::*;
 
+#[allow(clippy::new_instead_of_clear)]
 fn inputs(s: String) -> Vec<Vec<Map>> {
     s.lines()
         .map(|s| {

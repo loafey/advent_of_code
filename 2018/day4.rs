@@ -1,4 +1,4 @@
-use chrono::{Duration, NaiveDate};
+use jiff::{Span, Timestamp};
 use std::{
     collections::{BTreeMap, HashMap},
     ops::Range,
@@ -17,7 +17,7 @@ fn parse_sleep_ranges() -> HashMap<i32, Vec<Range<i32>>> {
     let mut dates: BTreeMap<_, Vec<_>> = BTreeMap::new();
     load_string("inputs/2018/day4.input").lines().for_each(|s| {
         let mut split = s.split_whitespace();
-        let mut date = split.next().unwrap()[1..].parse::<NaiveDate>().unwrap();
+        let mut date = split.next().unwrap()[1..].parse::<Timestamp>().unwrap();
         let time = {
             let s = split.next().unwrap();
             let time = &s[0..s.len() - 1]; //xx:xx
@@ -25,7 +25,7 @@ fn parse_sleep_ranges() -> HashMap<i32, Vec<Range<i32>>> {
             let hour = parse_next::<i32>(&mut time_split);
             let minutes = parse_next::<i32>(&mut time_split);
             if hour == 23 {
-                date += Duration::try_days(1).unwrap();
+                date += Span::new().days(1);
                 minutes - 60
             } else {
                 minutes
@@ -50,8 +50,8 @@ fn parse_sleep_ranges() -> HashMap<i32, Vec<Range<i32>>> {
 
     let mut sleep_ranges: HashMap<_, Vec<_>> = HashMap::new();
     dates
-        .into_iter()
-        .flat_map(|(_, k)| k.into_iter())
+        .into_values()
+        .flat_map(|k| k.into_iter())
         .for_each(|(t, e)| match e {
             Event::GuardBegin(g) => current_guard = g,
             Event::FallAsleep => current_start = t,

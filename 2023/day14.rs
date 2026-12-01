@@ -97,7 +97,7 @@ pub fn part2() -> usize {
                 simulate = true;
                 continue;
             } else if set.contains(&inp) && try_1 && clean_set.contains_key(&inp) {
-                clean_set = HashMap::new();
+                clean_set.clear();
                 try_1 = false;
             } else if !set.contains(&inp) {
                 set.insert(inp.clone());

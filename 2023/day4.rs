@@ -1,5 +1,5 @@
-use utils::{bi_functors::*, load_string};
 use std::collections::BTreeMap;
+use utils::{bi_functors::*, load_string};
 
 #[derive(Clone, Copy, Debug)]
 struct Card(usize, usize);
@@ -32,7 +32,7 @@ fn parser() -> Vec<Card> {
 pub fn part1() -> u128 {
     parser()
         .into_iter()
-        .map(|c| 2u128.pow((c.1 as u32).checked_sub(1).unwrap_or_default()))
+        .map(|c| 2u128.pow((c.1 as u32).saturating_sub(1)))
         .sum()
 }
 

@@ -41,10 +41,7 @@ fn parse_input(deque_func: fn(&mut VecDeque<char>, char)) -> String {
             stacks.get_mut(&to).unwrap().extend(temp_stack);
         });
 
-    stacks
-        .into_iter()
-        .filter_map(|(_, mut v)| v.pop())
-        .collect()
+    stacks.into_values().filter_map(|mut v| v.pop()).collect()
 }
 
 pub fn part1() -> String {

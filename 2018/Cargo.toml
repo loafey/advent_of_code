@@ -8,9 +8,7 @@ gen_days = { workspace = true }
 aoc_table = { workspace = true }
 utils = { workspace = true }
 rayon = { workspace = true }
-chrono = { workspace = true }
+jiff = { workspace = true }
 
 [lib]
 path = "lib.rs"
-
-

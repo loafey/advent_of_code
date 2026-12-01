@@ -121,7 +121,7 @@ pub fn part2() -> usize {
 
     let rx_holder = map
         .iter()
-        .find(|(_, m)| m.connected.contains(&"rx".to_string()))
+        .find(|(_, m)| m.connected.iter().any(|s| s == "rx"))
         .map(|(n, _)| n)
         .unwrap();
     let rs_holder = map
