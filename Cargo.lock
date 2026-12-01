@@ -19,6 +19,7 @@ dependencies = [
  "aoc_2023",
  "aoc_2024",
  "aoc_2025",
+ "aoc_2026",
  "aoc_table",
  "rayon",
 ]
@@ -144,6 +145,22 @@ dependencies = [
 
 [[package]]
 name = "aoc_2025"
+version = "0.1.0"
+dependencies = [
+ "aoc_table",
+ "arrayvec",
+ "gen_days",
+ "good_lp",
+ "matrixy",
+ "memoize",
+ "pathfinding",
+ "rayon",
+ "rustc-hash",
+ "utils",
+]
+
+[[package]]
+name = "aoc_2026"
 version = "0.1.0"
 dependencies = [
  "aoc_table",

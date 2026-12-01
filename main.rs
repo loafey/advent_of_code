@@ -4,7 +4,7 @@ use aoc_table::table_gen::BenchmarkResults;
 
 macro_rules! year {
     () => {
-        aoc_2025::table()
+        aoc_2026::table()
     };
 }
 

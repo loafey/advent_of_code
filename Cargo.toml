@@ -13,6 +13,7 @@ draw = []
 [dependencies]
 aoc_table = { workspace = true }
 rayon = { workspace = true }
+aoc_2026 = { path = "2026" }
 aoc_2025 = { path = "2025" }
 aoc_2024 = { path = "2024" }
 aoc_2023 = { path = "2023" }
@@ -37,4 +38,4 @@ zipperoni = { git = "https://github.com/loafey/zipperoni" }
 pathfinding = "4.11.0"
 euclid = "0.22.11"
 arrayvec = "0.7.6"
-good_lp = { version = "1.14.2", features=["scip_bundled"] }
+good_lp = { version = "1.14.2", features = ["scip_bundled"] }

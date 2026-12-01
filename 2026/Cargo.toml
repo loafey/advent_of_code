@@ -1,0 +1,19 @@
+[package]
+name = "aoc_2026"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+gen_days = { workspace = true }
+aoc_table = { workspace = true }
+utils = { workspace = true }
+arrayvec = { workspace = true }
+rayon = { workspace = true }
+rustc-hash = "2.1.0"
+memoize = { workspace = true }
+pathfinding = { workspace = true }
+matrixy = { workspace = true }
+good_lp = { workspace = true }
+
+[lib]
+path = "lib.rs"
