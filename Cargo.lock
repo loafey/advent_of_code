@@ -171,7 +171,6 @@ dependencies = [
  "memoize",
  "pathfinding",
  "rayon",
- "rustc-hash",
  "utils",
 ]
 
