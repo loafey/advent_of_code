@@ -1,14 +1,12 @@
-use std::{cmp::Ordering, collections::VecDeque};
+use std::collections::VecDeque;
 
-pub fn part1() -> i64 {
+fn solve(mut program: VecDeque<char>) -> i64 {
     let mut path = "roygbv".trim().chars().cycle();
-    let mut program = include_str!("../inputs/2026/day2.input")
-        .trim()
-        .chars()
-        .collect::<VecDeque<_>>();
     let mut dist = 0;
     _ = path.next();
+
     while let Some(target) = program.pop_front() {
+        #[expect(clippy::while_let_on_iterator)]
         while let Some(next) = path.next() {
             dist += 1;
             if next == target {
@@ -18,6 +16,15 @@ pub fn part1() -> i64 {
     }
 
     dist
+}
+
+pub fn part1() -> i64 {
+    let program = include_str!("../inputs/2026/day2.input")
+        .trim()
+        .chars()
+        .collect::<VecDeque<_>>();
+
+    solve(program)
 }
 
 fn dist(a: char, b: char) -> i64 {
@@ -96,30 +103,10 @@ fn maximize(curr: char, rest: &[char]) -> Vec<char> {
     next_part
 }
 
-fn path() -> impl Iterator<Item = char> + Clone {
-    "roygbv".chars().cycle()
-}
-
 pub fn part2() -> i64 {
-    let mut path = path();
     let program = include_str!("../inputs/2026/day2.input")
         .trim()
         .chars()
         .collect::<Vec<_>>();
-
-    let mut program: VecDeque<_> = maximize('r', &program).into();
-    println!("{:?}", program);
-
-    let mut dist = 0;
-    _ = path.next();
-    while let Some(target) = program.pop_front() {
-        while let Some(next) = path.next() {
-            dist += 1;
-            if next == target {
-                break;
-            }
-        }
-    }
-
-    dist
+    solve(maximize('r', &program).into())
 }
