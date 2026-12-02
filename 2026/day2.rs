@@ -1,4 +1,4 @@
-use std::collections::VecDeque;
+use std::{arch::naked_asm, collections::VecDeque};
 
 fn solve(mut program: VecDeque<char>) -> i64 {
     let mut path = "roygbv".trim().chars().cycle();
@@ -84,10 +84,11 @@ fn dist(a: char, b: char) -> i64 {
     }
 }
 
-fn maximize(curr: char, rest: &[char]) -> Vec<char> {
+fn maximize(curr: char, rest: &[char], answer: &mut [char]) {
     if rest.is_empty() {
-        return Vec::new();
+        return;
     }
+    answer[0] = curr;
     let most_expensive = (0..rest.len())
         .max_by_key(|i| {
             let mut rest_c = rest.to_vec();
@@ -98,9 +99,7 @@ fn maximize(curr: char, rest: &[char]) -> Vec<char> {
     let mut rest = rest.to_vec();
     rest.rotate_left(most_expensive);
 
-    let mut next_part = maximize(rest[0], &rest[1..]);
-    next_part.insert(0, curr);
-    next_part
+    maximize(rest[0], &rest[1..], &mut answer[1..]);
 }
 
 pub fn part2() -> i64 {
@@ -108,5 +107,7 @@ pub fn part2() -> i64 {
         .trim()
         .chars()
         .collect::<Vec<_>>();
-    solve(maximize('r', &program).into())
+    let mut answer = vec![' '; program.len()];
+    maximize('r', &program, &mut answer);
+    solve(answer.into())
 }
