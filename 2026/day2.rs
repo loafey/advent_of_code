@@ -1,15 +1,14 @@
-use std::{arch::naked_asm, collections::VecDeque};
-
-fn solve(mut program: VecDeque<char>) -> i64 {
+fn solve(program: &[char]) -> i64 {
     let mut path = "roygbv".trim().chars().cycle();
     let mut dist = 0;
     _ = path.next();
 
-    while let Some(target) = program.pop_front() {
+    for target in program {
+        // TODO: make this more mathy :)
         #[expect(clippy::while_let_on_iterator)]
         while let Some(next) = path.next() {
             dist += 1;
-            if next == target {
+            if next == *target {
                 break;
             }
         }
@@ -22,9 +21,11 @@ pub fn part1() -> i64 {
     let program = include_str!("../inputs/2026/day2.input")
         .trim()
         .chars()
-        .collect::<VecDeque<_>>();
+        .collect::<Vec<_>>();
 
-    solve(program)
+    solve(&program)
+}
+
 fn c_to_i(c: char) -> i64 {
     match c {
         'o' => 1,
@@ -51,7 +52,6 @@ fn dist(a: char, b: char) -> i64 {
         _ => unreachable!(),
     }
 }
-
 fn max(iter: impl Iterator<Item = usize>, check: impl Fn(usize) -> i64) -> usize {
     let mut max = (0, 0);
     for i in iter {
@@ -83,5 +83,5 @@ pub fn part2() -> i64 {
         .collect::<Vec<_>>();
     let mut answer = vec![' '; program.len()];
     maximize('r', &mut program, &mut answer);
-    solve(answer.into())
+    solve(&answer)
 }
