@@ -84,7 +84,7 @@ fn dist(a: char, b: char) -> i64 {
     }
 }
 
-fn maximize(curr: char, rest: &[char], answer: &mut [char]) {
+fn maximize(curr: char, rest: &mut [char], answer: &mut [char]) {
     if rest.is_empty() {
         return;
     }
@@ -92,18 +92,17 @@ fn maximize(curr: char, rest: &[char], answer: &mut [char]) {
     let most_expensive = (0..rest.len())
         .max_by_key(|i| dist(curr, rest[*i]))
         .unwrap();
-    let mut rest = rest.to_vec();
     rest.rotate_left(most_expensive);
 
-    maximize(rest[0], &rest[1..], &mut answer[1..]);
+    maximize(rest[0], &mut rest[1..], &mut answer[1..]);
 }
 
 pub fn part2() -> i64 {
-    let program = include_str!("../inputs/2026/day2.input")
+    let mut program = include_str!("../inputs/2026/day2.input")
         .trim()
         .chars()
         .collect::<Vec<_>>();
     let mut answer = vec![' '; program.len()];
-    maximize('r', &program, &mut answer);
+    maximize('r', &mut program, &mut answer);
     solve(answer.into())
 }
