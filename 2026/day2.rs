@@ -84,14 +84,25 @@ fn dist(a: char, b: char) -> i64 {
     }
 }
 
+fn max(iter: impl Iterator<Item = usize>, check: impl Fn(usize) -> i64) -> usize {
+    let mut max = (0, 0);
+    for i in iter {
+        let result = check(i);
+        if result == 6 {
+            return i;
+        } else if max.1 < result {
+            max = (i, result)
+        }
+    }
+    max.0
+}
+
 fn maximize(curr: char, rest: &mut [char], answer: &mut [char]) {
     if rest.is_empty() {
         return;
     }
     answer[0] = curr;
-    let most_expensive = (0..rest.len())
-        .max_by_key(|i| dist(curr, rest[*i]))
-        .unwrap();
+    let most_expensive = max(0..rest.len(), |i| dist(curr, rest[i]));
     rest.rotate_left(most_expensive);
 
     maximize(rest[0], &mut rest[1..], &mut answer[1..]);
