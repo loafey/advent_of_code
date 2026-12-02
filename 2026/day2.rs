@@ -90,11 +90,7 @@ fn maximize(curr: char, rest: &[char], answer: &mut [char]) {
     }
     answer[0] = curr;
     let most_expensive = (0..rest.len())
-        .max_by_key(|i| {
-            let mut rest_c = rest.to_vec();
-            rest_c.rotate_left(*i);
-            dist(curr, rest_c[0])
-        })
+        .max_by_key(|i| dist(curr, rest[*i]))
         .unwrap();
     let mut rest = rest.to_vec();
     rest.rotate_left(most_expensive);
