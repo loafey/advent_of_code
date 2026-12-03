@@ -1,6 +1,6 @@
 #![allow(clippy::needless_range_loop)]
 
-use std::collections::{BTreeSet, HashMap, HashSet};
+use std::collections::BTreeSet;
 
 pub fn part1() -> i64 {
     let map = include_str!("../inputs/2026/day3.input")
@@ -39,7 +39,7 @@ pub fn part2() -> i64 {
         .collect::<Vec<_>>();
 
     let mut squares = 0;
-    let mut uniques = HashSet::new();
+    let mut uniques = BTreeSet::new();
     for y in 0..map.len() {
         for x in 0..map.len() {
             let '#' = map[y][x] else { continue };
