@@ -2,6 +2,8 @@
 
 use std::collections::BTreeSet;
 
+use utils::MatrixGet;
+
 pub fn part1() -> i64 {
     let map = include_str!("../inputs/2026/day3.input")
         .trim()
@@ -18,10 +20,10 @@ pub fn part1() -> i64 {
 
                 let ny = y + (nx - x);
 
-                let Some('#') = map.get(ny).and_then(|m| m.get(x)) else {
+                let Some('#') = map.mget(ny, x, 0, 0) else {
                     continue;
                 };
-                let Some('#') = map.get(ny).and_then(|m| m.get(nx)) else {
+                let Some('#') = map.mget(ny, nx, 0, 0) else {
                     continue;
                 };
                 squares += 1;
@@ -41,6 +43,8 @@ pub fn part2() -> i64 {
     let mut squares = 0;
     let mut uniques = BTreeSet::new();
     for y in 0..map.len() {
+        uniques.clear();
+
         for x in 0..map.len() {
             let '#' = map[y][x] else { continue };
 
@@ -54,11 +58,11 @@ pub fn part2() -> i64 {
                     let yd = y.max(ny) - y.min(ny);
                     let xd = x.max(nx) - x.min(nx);
 
-                    let Some('#') = map.get(y + xd).and_then(|m| m.get(x - yd)) else {
+                    let Some('#') = map.mget(y, x, xd as isize, -(yd as isize)) else {
                         continue;
                     };
 
-                    let Some('#') = map.get(ny + xd).and_then(|m| m.get(nx - yd)) else {
+                    let Some('#') = map.mget(ny, nx, xd as isize, -(yd as isize)) else {
                         continue;
                     };
 
