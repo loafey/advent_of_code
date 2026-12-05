@@ -1,3 +1,5 @@
+use std::collections::VecDeque;
+
 fn verify(line: &[char], instruction: &[char]) -> bool {
     if instruction.is_empty() || instruction.len() > line.len() {
         return false;
@@ -15,61 +17,62 @@ fn verify(line: &[char], instruction: &[char]) -> bool {
 
 const CHARS: [char; 6] = ['r', 'o', 'y', 'g', 'b', 'v'];
 
-fn solve(line: &[char], curr_ins: Vec<char>, max_len: usize) -> Option<usize> {
-    let mut to_check = Vec::new();
-    // println!("{}", curr_ins.len());
-    for s in CHARS {
-        let mut ins = curr_ins.clone();
-        let len = ins.len();
-        ins.push(s);
+fn solve(mut line: &[char], mut instructions: VecDeque<char>) -> bool {
+    while !line.is_empty() {
+        let instruction = instructions.pop_front().unwrap();
 
-        let next_char = line.get(len);
-        if next_char != Some(&'?') && Some(&s) != line.get(len) {
-            continue;
-        }
-        if ins.len() > line.len() {
-            return None;
-        }
-        if verify(line, &ins) {
-            return Some(ins.len());
-        }
-        if curr_ins.len() != max_len {
-            to_check.push(ins)
+        if instruction == '?' || line[0] == instruction {
+            instructions.push_back(line[0]);
+            line = &line[1..];
+        } else if line[0] == '?' {
+            instructions.push_back(instruction);
+            line = &line[1..];
+        } else if line[0] != instruction {
+            return false;
         }
     }
-
-    let mut solution: Option<usize> = None;
-    for ins in to_check {
-        if let Some(sol) = solve(line, ins, max_len) {
-            if let Some(sol2) = solution {
-                if sol < sol2 {
-                    solution = Some(sol);
-                } else {
-                    solution = Some(sol2)
-                }
-            } else {
-                solution = Some(sol)
-            }
-        }
-    }
-    solution
+    true
 }
 
 fn solver(line: &[char]) -> usize {
-    for i in (1..).step_by(1) {
-        println!("max depth {i}");
-        if let Some(solution) = solve(line, Vec::new(), i) {
-            return solution;
+    println!();
+
+    for i in 1..line.len() {
+        let ins: VecDeque<_> = line[0..i].to_vec().into();
+        println!(
+            "testing {:?} with {:?}",
+            line.iter().copied().collect::<String>(),
+            ins.iter().collect::<String>()
+        );
+        let len = ins.len();
+        if solve(line, ins) {
+            return len;
         }
     }
-    100
+
+    // for i in 1..line.len() {
+    //     println!(
+    //         "testing {:?} with {:?}",
+    //         line.iter().copied().collect::<String>(),
+    //         line[0..i].iter().collect::<String>()
+    //     );
+    //     if solve(line, line[0..i].iter().copied().cycle()) {
+    //         return i;
+    //     }
+    // }
+    println!("none worked :(");
+    line.len()
 }
 
 pub fn part1() -> usize {
     include_str!("../inputs/2026/day4.input")
         .trim()
         .lines()
-        .map(|s| solver(&s.chars().collect::<Vec<_>>()))
+        .map(|s| {
+            let ans = solver(&s.chars().collect::<Vec<_>>());
+            println!("{s}: {ans:?}");
+            ans
+        })
         .sum()
 }
 
@@ -81,4 +84,13 @@ pub fn part2() -> usize {
         .chars()
         .collect::<Vec<_>>();
     solver(&code)
+
+    // let window = [1, 2, 3, 4, 5, 6];
+    // for i in 0..window.len() {
+    //     for j in (i + 1)..(window.len() + 1) {
+    //         println!("{:?}", &window[i..j]);
+    //     }
+    // }
+
+    // 0
 }
